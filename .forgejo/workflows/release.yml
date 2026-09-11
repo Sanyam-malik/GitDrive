@@ -1,0 +1,23 @@
+name: Sync GitDrive Repository
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sync-gitdrive:
+    name: Sync GitDrive Repository
+    runs-on: ubuntu
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push clean history to target repo
+        uses: actions/forgejo/repository-sync@v1
+        with:
+          remote_url: https://github.com/Sanyam-malik/GitDrive.git
+          token: ${{ vars.GIT_TOKEN }}
+          user_name: Sanyam-malik
+          user_email: sanyammalik105@gmail.com

@@ -1,0 +1,13 @@
+services:
+  gitdrive:
+    image: forgejo.proxcloud.in/images/gitfs:latest #Image name
+    container_name: gitdrive
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      GIT_ENFORCE_DEFAULTS: "true"
+      GIT_DEFAULT_NAME: "Git Drive"
+      GIT_DEFAULT_EMAIL: "gitdrive@example.com"
+    volumes:
+      - ./repo:/opt/git_drive/repo
